@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ООО ВТХ СЕРВИС — Строительная компания</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, #f0f4f8, #e0e7ff); /* градієнт від світло-сірого до ніжно-блакитного */
+      color: #1a1a1a;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.8);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 50;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 0.6rem 1.5rem;
+      border: 2px solid #0e3a62;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      color: #0e3a62;
+      background-color: rgba(255,255,255,0.8);
+      text-align: center;
+    }
+
+    nav a:hover {
+      background: linear-gradient(90deg, #0e3a62, #fbbf24);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .hero {
+      height: 100vh;
+      background: url('https://studspravka.com.ua/assets/cache_image/images/budivalnik_1200x0_105.jpg') center/cover fixed no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 20, 30, 0.55);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .btn-main {
+      background: linear-gradient(90deg, #0e3a62, #fbbf24);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(14, 58, 98, 0.25);
+    }
+
+    .section {
+      padding: 100px 20px;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: #0e3a62;
+    }
+
+    .about {
+      background: rgba(255, 255, 255, 0.85); /* напівпрозорий світлий фон для виділення тексту */
+      padding: 100px 20px;
+      border-radius: 16px;
+      margin: 40px auto;
+      max-width: 1200px;
+    } 
+
+    /* Горизонтальна автопрокрутка */
+    .work-gallery-wrapper {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+
+    .scroll-track {
+      display: flex;
+      width: max-content;
+      animation: scroll 35s linear infinite;
+    }
+
+    .work-img {
+      width: 320px;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-right: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease;
+    }
+
+    .work-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .work-img:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    footer {
+      background: #0e3a62;
+      color: #d1d5db;
+    }
+
+    footer a:hover {
+      color: #fbbf24;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навигация -->
+  <header>
+    <div class="max-w-7xl mx-auto flex justify-between items-center py-4 px-6">
+      <div class="flex items-center space-x-4">
+        <img src="logo.png" alt="ООО ВТХ СЕРВИС" class="h-12 w-auto">
+        <span class="text-xl font-bold text-[#0e3a62]">ООО ВТХ СЕРВИС</span>
+      </div>
+      <nav class="hidden md:flex space-x-4">
+        <a href="#about">О компании</a>
+        <a href="#works">Наши работы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="fade-up">Мы создаем прочное будущее</h1>
+      <p class="text-lg mb-8 fade-up" style="transition-delay: .2s">
+        Надёжное строительство и инженерные решения для вашего бизнеса и дома
+      </p>
+      <a href="#contact" class="btn-main fade-up" style="transition-delay: .4s"><i class="fas fa-paper-plane mr-2"></i>Оставить заявку</a>
+    </div>
+  </section>
+
+  <!-- О компании -->
+  <section id="about" class="about section">
+    <div class="max-w-5xl mx-auto text-center fade-up">
+      <h2 class="section-title">О компании</h2>
+      <p class="text-gray-700 text-lg leading-relaxed max-w-3xl mx-auto">
+        ООО «ВТХ СЕРВИС» — строительная компания полного цикла.  
+        Мы специализируемся на возведении промышленных, коммерческих и жилых объектов.  
+        За годы работы мы заслужили репутацию надёжного партнёра, выполняющего проекты качественно и в срок.
+      </p>
+    </div>
+  </section>
+
+  <!-- Наши работы -->
+  <section id="works" class="section">
+    <h2 class="section-title fade-up">Наши работы</h2>
+    <div class="work-gallery-wrapper fade-up" style="transition-delay: .3s">
+      <div class="scroll-track">
+        <!-- Перший круг: 6 унікальних фото -->
+        <div class="work-img"><img src="https://garant-yug.com.ua/storage/cache/16075250866702-390x390.webp" alt=""></div>
+        <div class="work-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7usUevsIcllQjUu3NDXnL91UYjx9VH2ZBOQ&s" alt=""></div>
+        <div class="work-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBnysB64t2X1AKxiHtfi4BtQrS92AxamfvUg&s" alt=""></div>
+        <div class="work-img"><img src="https://image2.yell.ru/imager/NmExMzNiNWRmNGFiYjgxMzYxN/480x240/responses/0/8/2/r_y7uh6ir0s4ishfxy_1716269184.jpg" alt=""></div>
+        <div class="work-img"><img src="https://ichip.ru/blobimgs/uploads/2019/07/usm_rabota-e1563869742312.jpg" alt=""></div>
+        <div class="work-img"><img src="https://comp-master.kiev.ua/wp-content/webpc-passthru.php?src=https://comp-master.kiev.ua/wp-content/uploads/2018/09/set-servisnyh-centrov-po-remontu-elektroniki-photo-76d3.jpg&nocache=1" alt=""></div>
+
+        <!-- Повтор для нескінченної каруселі -->
+        <div class="work-img"><img src="https://garant-yug.com.ua/storage/cache/16075250866702-390x390.webp" alt=""></div>
+        <div class="work-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7usUevsIcllQjUu3NDXnL91UYjx9VH2ZBOQ&s" alt=""></div>
+        <div class="work-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBnysB64t2X1AKxiHtfi4BtQrS92AxamfvUg&s" alt=""></div>
+        <div class="work-img"><img src="https://image2.yell.ru/imager/NmExMzNiNWRmNGFiYjgxMzYxN/480x240/responses/0/8/2/r_y7uh6ir0s4ishfxy_1716269184.jpg" alt=""></div>
+        <div class="work-img"><img src="https://ichip.ru/blobimgs/uploads/2019/07/usm_rabota-e1563869742312.jpg" alt=""></div>
+        <div class="work-img"><img src="https://comp-master.kiev.ua/wp-content/webpc-passthru.php?src=https://comp-master.kiev.ua/wp-content/uploads/2018/09/set-servisnyh-centrov-po-remontu-elektroniki-photo-76d3.jpg&nocache=1" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contact" class="section bg-[#f5f7fa] text-center fade-up">
+    <h2 class="section-title">Связаться с нами</h2>
+    <p class="text-gray-600 mb-10 max-w-2xl mx-auto">
+      Оставьте заявку — наш специалист свяжется с вами для консультации и расчета стоимости работ.
+    </p>
+    <form class="max-w-lg mx-auto space-y-5">
+      <input type="text" placeholder="Ваше имя" class="w-full p-4 rounded-lg border border-gray-300 focus:border-[#0e3a62] outline-none transition">
+      <input type="tel" placeholder="Телефон" class="w-full p-4 rounded-lg border border-gray-300 focus:border-[#0e3a62] outline-none transition">
+      <textarea placeholder="Опишите задачу..." rows="4" class="w-full p-4 rounded-lg border border-gray-300 focus:border-[#0e3a62] outline-none transition"></textarea>
+      <button type="submit" class="btn-main w-full"><i class="fas fa-paper-plane mr-2"></i>Отправить заявку</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-10 text-center">
+    <p class="text-gray-300 mb-2">&copy; 2025 ООО «ВТХ СЕРВИС». Все права защищены.</p>
+  </footer>
+
+  <script>
+    // Анимация появления
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
